@@ -1,0 +1,262 @@
+"text","label"
+"Could you please help me with this when you have a moment?","polite"
+"Thank you so much for explaining that so patiently.","polite"
+"Would you mind checking my document?","polite"
+"I hope you're doing well. May I ask a quick question?","polite"
+"I'd really appreciate your feedback on this.","polite"
+"Good morning, and thanks again for your time yesterday.","polite"
+"Would it be possible to reschedule? Thank you for understanding.","polite"
+"No rush at all, but I'd be grateful for your thoughts.","polite"
+"Why haven't you replied yet? This is ridiculous.","aggressive"
+"Do your job properly for once!","aggressive"
+"I don't care about your excuses, just send it.","aggressive"
+"This work is garbage. Redo it now.","aggressive"
+"Are you even capable of following simple instructions?","aggressive"
+"Stop wasting my time!","aggressive"
+"You ruined the whole project, as usual.","aggressive"
+"Thanks for finally getting back to me.","passive_aggressive"
+"As I already mentioned, in case you missed it.","passive_aggressive"
+"Must be nice to have so much free time.","passive_aggressive"
+"No worries, I'll just do everything myself again.","passive_aggressive"
+"I guess reading my message was too much to ask.","passive_aggressive"
+"Sure, whatever you think is best. You always know.","passive_aggressive"
+"Just a friendly reminder, for the fifth time.","passive_aggressive"
+"I'm so sorry to bother you, but did I do something wrong?","anxious"
+"I'm really worried I won't finish this in time.","anxious"
+"Sorry if this is a stupid question, I'm just so confused.","anxious"
+"Did you get my email? I keep checking and I'm nervous.","anxious"
+"I'm not sure this is right and I'm scared it's all wrong.","anxious"
+"Please don't be mad, I wasn't sure whether to ask.","anxious"
+"I can't stop thinking about the presentation. What if I fail?","anxious"
+"Please find the revised report attached for your review.","professional"
+"The meeting is scheduled for Monday at 10 a.m.","professional"
+"I have uploaded the latest version to the shared folder.","professional"
+"Kindly confirm your attendance by Friday.","professional"
+"The login page fix is complete and ready for testing.","professional"
+"I will send the updated timeline tomorrow morning.","professional"
+"There are two open issues regarding the data pipeline.","professional"
+"I'm on my way.","neutral"
+"Are we still meeting at three?","neutral"
+"The class is in room 204 today.","neutral"
+"I had fried rice for lunch.","neutral"
+"Did anyone bring a charger?","neutral"
+"I'll be home around six.","neutral"
+"It's raining over here.","neutral"
+"Send me the file.","too_direct"
+"I need this today.","too_direct"
+"Fix the second paragraph.","too_direct"
+"Call me.","too_direct"
+"Change the color to blue.","too_direct"
+"Reply before noon.","too_direct"
+"Give me your notes.","too_direct"
+"You're completely wrong, and you clearly don't know what you're talking about.",aggressive
+"Stop wasting my time and do what I asked.",aggressive
+"I don't care about your excuses anymore.",aggressive
+"You never listen to anything I say.",aggressive
+"Just fix this mess you created.",aggressive
+"How many times do I have to tell you the same thing?",aggressive
+"Your work is absolutely terrible.",aggressive
+"Don't argue with me. Just follow the instructions.",aggressive
+"You are making everything more difficult.",aggressive
+"This is your fault, so deal with it.",aggressive
+"Why can't you do something as simple as this?",aggressive
+"Get your act together and finish the task.",aggressive
+"I'm tired of dealing with your mistakes.",aggressive
+"You clearly have no idea what you're doing.",aggressive
+"Stop making stupid decisions.",aggressive
+"I told you not to do that. Why did you ignore me?",aggressive
+"Your explanation makes no sense at all.",aggressive
+"Do your job properly for once.",aggressive
+"You have wasted everyone's time.",aggressive
+"Don't bother giving me another excuse.",aggressive
+"Fix it now. I don't want to hear anything else.",aggressive
+"You're the reason this project is delayed.",aggressive
+"That was a careless and unacceptable mistake.",aggressive
+"Why are you so difficult to work with?",aggressive
+"Nobody asked for your unnecessary opinion.",aggressive
+"Stop blaming other people for your problems.",aggressive
+"You should have known better than to do that.",aggressive
+"This is ridiculous, and I'm not accepting it.",aggressive
+"Do you even understand the instructions?",aggressive
+"I'm done tolerating this behavior.",aggressive
+"Fine, take your time. It's not like deadlines matter to you.",passive_aggressive
+"Thanks for finally replying after all this time.",passive_aggressive
+"Interesting choice to ignore the instructions again.",passive_aggressive
+"I guess I'll just do everything myself, as usual.",passive_aggressive
+"Don't worry, I'm used to being disappointed.",passive_aggressive
+"Great job remembering the deadline.",passive_aggressive
+"Whatever makes you happy, I suppose.",passive_aggressive
+"It's fine. Clearly, my opinion doesn't matter.",passive_aggressive
+"Thanks for the help, which was absolutely nothing.",passive_aggressive
+"I love how nobody communicates until something goes wrong.",passive_aggressive
+"Of course, everything has to happen at the last minute.",passive_aggressive
+"That's one way to complete the task, I guess.",passive_aggressive
+"No problem. I'll just wait indefinitely.",passive_aggressive
+"Must be nice to have so much free time.",passive_aggressive
+"I thought we agreed on something different, but okay.",passive_aggressive
+"Wonderful, another unexpected problem.",passive_aggressive
+"Don't mind me. I'll figure it out somehow.",passive_aggressive
+"Thanks for letting me know at the very last second.",passive_aggressive
+"I guess basic communication is too much to ask.",passive_aggressive
+"That's exactly what I expected to happen.",passive_aggressive
+"Sure, because that worked so well last time.",passive_aggressive
+"I appreciate being left out of the conversation.",passive_aggressive
+"Apparently, reading the instructions was optional.",passive_aggressive
+"Well, that was certainly helpful.",passive_aggressive
+"It's impressive how this keeps happening.",passive_aggressive
+"I'll pretend this was part of the plan.",passive_aggressive
+"Thanks for making my day more complicated.",passive_aggressive
+"Not surprised, but still disappointed.",passive_aggressive
+"Take your time. I'll only be waiting here.",passive_aggressive
+"At least you remembered eventually.",passive_aggressive
+"I suppose that's good enough for now.",passive_aggressive
+"I'm worried that I might make the wrong decision.",anxious
+"What if everything goes wrong tomorrow?",anxious
+"I'm not sure whether my work is good enough.",anxious
+"I keep thinking about what might happen.",anxious
+"Sorry for asking, but are you sure this is correct?",anxious
+"I'm afraid I might disappoint everyone.",anxious
+"What if they don't like my presentation?",anxious
+"I feel nervous about sending this message.",anxious
+"I hope I didn't make a terrible mistake.",anxious
+"I'm overthinking everything right now.",anxious
+"Do you think they might be upset with me?",anxious
+"I'm scared that I won't finish this on time.",anxious
+"What if I misunderstood the instructions?",anxious
+"I can't stop worrying about the results.",anxious
+"I'm really nervous about the interview.",anxious
+"Maybe I should check everything one more time.",anxious
+"I don't know if I'm making the right choice.",anxious
+"I'm afraid something unexpected will happen.",anxious
+"Please let me know if anything is wrong.",anxious
+"I feel uncertain about how they will respond.",anxious
+"What if I fail even after preparing so much?",anxious
+"I'm worried that I might have offended you.",anxious
+"I hope everything works out as planned.",anxious
+"I'm not confident enough to present this yet.",anxious
+"Could you check my work? I'm afraid I missed something.",anxious
+"I keep imagining the worst possible outcome.",anxious
+"Sorry if this sounds strange, but I'm concerned.",anxious
+"I feel overwhelmed by everything I need to do.",anxious
+"Do you think it's too late to fix this?",anxious
+"I'm anxious about what will happen next.",anxious
+"Could you please help me with this task?",polite
+"Would you mind checking the document when you have time?",polite
+"I would appreciate your feedback on this.",polite
+"Thank you for taking the time to explain it.",polite
+"Could you please send me the updated file?",polite
+"Would it be possible to reschedule our meeting?",polite
+"Please let me know if you need any additional information.",polite
+"I understand your concern, and I appreciate your perspective.",polite
+"May I ask you a quick question?",polite
+"Thank you for your patience and understanding.",polite
+"Could you help me clarify this part?",polite
+"I would be grateful if you could review my work.",polite
+"Please feel free to share your suggestions.",polite
+"Would you mind giving me a little more time?",polite
+"I apologize for the inconvenience.",polite
+"Thank you for bringing this to my attention.",polite
+"Could we discuss this when you are available?",polite
+"I appreciate your help with this matter.",polite
+"Please let me know what you think.",polite
+"Would you kindly confirm the details?",polite
+"I hope you are having a good day.",polite
+"Sorry to bother you, but I need some assistance.",polite
+"Thank you for your consideration.",polite
+"Could you please explain this one more time?",polite
+"I completely understand if you are unavailable.",polite
+"Please take your time reviewing the document.",polite
+"I would appreciate it if you could respond when convenient.",polite
+"Thanks again for your support.",polite
+"Would you be able to assist me with this issue?",polite
+"Have a wonderful day, and thank you for your help.",polite
+"The project meeting is scheduled for Monday at 10 AM.",professional
+"Please submit the completed report before the deadline.",professional
+"The latest version of the document is available in the shared folder.",professional
+"We need to review the project requirements before proceeding.",professional
+"The team will discuss the proposed changes tomorrow.",professional
+"I have attached the requested files for your review.",professional
+"Please provide an update on the current project status.",professional
+"The results indicate an improvement in overall performance.",professional
+"We will evaluate the feedback during the next meeting.",professional
+"The application is currently undergoing testing.",professional
+"All team members are expected to complete their assigned tasks.",professional
+"The revised schedule will be distributed this afternoon.",professional
+"Please confirm whether the proposed timeline is feasible.",professional
+"The issue has been identified and is being investigated.",professional
+"We recommend conducting additional testing before deployment.",professional
+"The presentation will cover the main findings and recommendations.",professional
+"Your request has been received and will be processed accordingly.",professional
+"The department will provide further information next week.",professional
+"Please ensure that all required documents are included.",professional
+"The final report summarizes the findings of the analysis.",professional
+"We have completed the initial assessment of the system.",professional
+"The proposed solution addresses the identified requirements.",professional
+"Further discussion is required to finalize the implementation plan.",professional
+"The meeting notes have been shared with all participants.",professional
+"Please review the attached proposal and provide your feedback.",professional
+"The system will be temporarily unavailable during maintenance.",professional
+"We are currently working to resolve the reported issue.",professional
+"The team achieved the expected targets for this quarter.",professional
+"Additional information will be provided once it becomes available.",professional
+"Thank you for your cooperation throughout this process.",professional
+"I will send the file this afternoon.",neutral
+"The meeting starts at nine tomorrow.",neutral
+"I have finished reading the document.",neutral
+"She works in the marketing department.",neutral
+"We received the package this morning.",neutral
+"The office is closed on Sunday.",neutral
+"I am currently waiting for the results.",neutral
+"He sent me the presentation yesterday.",neutral
+"The class will begin after lunch.",neutral
+"I need to update the spreadsheet.",neutral
+"They are discussing the new schedule.",neutral
+"The report contains five sections.",neutral
+"I will be working from home today.",neutral
+"The application has three main features.",neutral
+"We have a meeting next week.",neutral
+"Please check the second page.",neutral
+"The train arrives at six o'clock.",neutral
+"I saved the document on my computer.",neutral
+"She submitted the assignment yesterday.",neutral
+"The event will take place in the main hall.",neutral
+"I received your message this morning.",neutral
+"The server is running normally.",neutral
+"He is responsible for the project documentation.",neutral
+"The store opens at eight AM.",neutral
+"We need to collect the survey responses.",neutral
+"The database contains customer information.",neutral
+"I will review the schedule later.",neutral
+"The presentation includes several charts.",neutral
+"They moved the meeting to Friday.",neutral
+"The file is available in the shared folder.",neutral
+"Send me the report now.",too_direct
+"Give me the answer.",too_direct
+"Fix this problem immediately.",too_direct
+"Tell me what happened.",too_direct
+"Finish the task today.",too_direct
+"Reply to my message.",too_direct
+"Change the title.",too_direct
+"Check the document again.",too_direct
+"Come to my office.",too_direct
+"Do this before lunch.",too_direct
+"Explain the results.",too_direct
+"Upload the file now.",too_direct
+"Call me when you arrive.",too_direct
+"Move the meeting to Monday.",too_direct
+"Stop working on that task.",too_direct
+"Send the link.",too_direct
+"Delete the old version.",too_direct
+"Read the instructions carefully.",too_direct
+"Update the information.",too_direct
+"Choose one option.",too_direct
+"Prepare the presentation.",too_direct
+"Give me your feedback today.",too_direct
+"Submit the assignment before five.",too_direct
+"Check your email.",too_direct
+"Make the changes I requested.",too_direct
+"Open the application.",too_direct
+"Tell everyone about the update.",too_direct
+"Review my work.",too_direct
+"Print the document.",too_direct
+"Finish it as soon as possible.",too_direct

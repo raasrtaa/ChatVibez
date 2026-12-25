@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatVibez — Say it with the right vibe.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #faf8ff;
+    --surface: #ffffff;
+    --surface2: #f2edff;
+    --text: #211638;
+    --muted: #817894;
+    --line: #e8e0f3;
+
+    --purple: #6427b8;
+    --purple2: #8b50d6;
+    --pink: #ed55b8;
+    --cyan: #36cfc9;
+
+    --gradient: linear-gradient(120deg,#36cfc9,#6427b8 55%,#ed55b8);
+    --soft-gradient: linear-gradient(135deg,#e8fffd,#f1e8ff 55%,#ffeafa);
+
+    --good: #159b7b;
+    --bad: #e65d83;
+    --shadow: 0 12px 35px rgba(83,48,130,.08);
+}
+
+:root[data-theme="dark"] {
+    --bg: #171126;
+    --surface: #211934;
+    --surface2: #2b2040;
+    --text: #faf5ff;
+    --muted: #b8a9cc;
+    --line: #3c2d53;
+
+    --purple: #c49aff;
+    --purple2: #a875ee;
+    --pink: #f28bce;
+    --cyan: #6ce5df;
+
+    --gradient: linear-gradient(120deg,#45d9d1,#a77aef 55%,#f08bcb);
+    --soft-gradient: linear-gradient(135deg,#243c46,#342447 55%,#45243f);
+
+    --good: #5bd4b0;
+    --bad: #ff91ac;
+    --shadow: 0 12px 35px rgba(0,0,0,.2);
+
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "DM Sans", sans-serif;
+    line-height: 1.6;
+    transition: background .25s,color .25s;
+}
+
+button,textarea,select {
+    font: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1200px,90%);
+    margin: auto;
+}
+
+/* NAVBAR */
+
+nav {
+    min-height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    background: transparent;
+    display: block;
+}
+
+.brand-name span {
+    background: var(--gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.navlinks {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.navlinks a:hover {
+    color: var(--purple);
+}
+
+.language-switch {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    background: var(--surface);
+}
+.language-switch button {
+    border: 0;
+    border-radius: 22px;
+    padding: 7px 11px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 800;
+}
+.language-switch button.active {
+    background: var(--gradient);
+    color: white;
+}
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.theme-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 30px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* BUTTONS */
+
+.btn {
+    border: none;
+    border-radius: 30px;
+    padding: 13px 23px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: .2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--gradient);
+    color: white;
+    box-shadow: 0 8px 22px rgba(115,65,180,.2);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line);
+}
+
+.btn:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 590px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 25px;
+    padding: 55px 0 80px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 15px;
+    border-radius: 30px;
+    background: var(--surface2);
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cyan);
+}
+
+h1 {
+    font-size: clamp(48px,6vw,78px);
+    line-height: 1.04;
+    letter-spacing: -3px;
+    margin: 25px 0 20px;
+    font-weight: 800;
+}
+
+h1 .serif {
+    font-family: "DM Serif Display",Georgia,serif;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -2px;
+    background: var(--gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    color: var(--muted);
+    max-width: 475px;
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+.hero-note {
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* HERO ILLUSTRATION */
+
+.hero-art {
+    position: relative;
+    min-height: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    overflow: visible;
+}
+
+.hero-art::before {
+    content: "";
+    position: absolute;
+    width: 90%;
+    height: 85%;
+    border-radius: 45% 45% 40% 40%;
+    background: var(--soft-gradient);
+    z-index: 0;
+}
+
+.hero-image {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 590px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.chat-bubble {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 17px;
+    border-radius: 20px;
+    background: #fff;
+    color: #32234e;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 9px 24px rgba(65,35,110,.13);
+    white-space: nowrap;
+}
+
+.bubble-one {
+    top: 10%;
+    left: 2%;
+    transform: rotate(-7deg);
+}
+
+.bubble-two {
+    top: 29%;
+    right: 0;
+    transform: rotate(6deg);
+    border-radius: 20px 20px 5px 20px;
+}
+
+.bubble-three {
+    bottom: 12%;
+    left: 1%;
+    transform: rotate(5deg);
+}
+
+.art-caption {
+    position: absolute;
+    z-index: 3;
+    bottom: 4%;
+    right: 7%;
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* SECTION HEADING */
+
+.section-heading {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 42px;
+}
+
+.section-heading h2 {
+    font-size: clamp(31px,4vw,46px);
+    letter-spacing: -2px;
+    line-height: 1.15;
+    margin: 0 0 13px;
+}
+
+.section-heading h2 em {
+    font-family: "DM Serif Display",Georgia,serif;
+    font-weight: 400;
+    color: var(--purple);
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ANALYZER */
+
+.analyzer-section {
+    padding: 85px 0;
+    background: var(--surface2);
+    border-radius: 32px;
+    margin: 20px 0 80px;
+}
+
+.analyzer-layout {
+    width: min(930px,88%);
+    margin: auto;
+}
+
+.input-area {
+    background: var(--surface);
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+.panel-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panel-title h3 {
+    margin: 0;
+    font-size: 21px;
+    letter-spacing: -.7px;
+}
+
+.step {
+    font-size: 11px;
+    color: var(--purple);
+    font-weight: 800;
+    background: var(--surface2);
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+textarea,select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 14px;
+    outline: none;
+}
+
+textarea {
+    min-height: 165px;
+    resize: vertical;
+}
+
+textarea:focus,select:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(130,80,210,.1);
+}
+
+textarea::placeholder {
+    color: var(--muted);
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.hint,.muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#status {
+    color: var(--muted);
+    font-size: 13px;
+    min-height: 20px;
+    margin: 12px 0 0;
+}
+
+/* RESULTS */
+
+#results {
+    margin-top: 55px;
+}
+
+.results-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.results-head h2 {
+    font-size: 31px;
+    letter-spacing: -1.5px;
+    margin: 0;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.result-card {
+    background: var(--surface);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.result-card h3 {
+    font-size: 14px;
+    margin: 0 0 15px;
+}
+
+.dominant {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    text-transform: capitalize;
+    color: var(--purple);
+}
+
+.score-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 40px;
+    align-items: center;
+    gap: 9px;
+    margin: 11px 0;
+    font-size: 12px;
+}
+
+.track {
+    height: 7px;
+    border-radius: 20px;
+    background: var(--surface2);
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    border-radius: 20px;
+    background: var(--gradient);
+}
+
+.flag {
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 12px;
+    background: color-mix(in srgb,var(--bad) 9%,var(--surface));
+    font-size: 13px;
+}
+
+.flag strong {
+    color: var(--bad);
+}
+
+.suggestion-box {
+    background: color-mix(in srgb,var(--good) 8%,var(--surface));
+    border: 1px solid color-mix(in srgb,var(--good) 25%,var(--line));
+    border-radius: 15px;
+    padding: 16px;
+}
+
+.suggestion-text {
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.copy-btn {
+    margin-top: 13px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.notice {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* HOW IT WORKS */
+
+.how-section {
+    padding: 45px 0 90px;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.step-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 24px;
+}
+
+.step-number {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--soft-gradient);
+    color: var(--purple);
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.step-card h3 {
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.step-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .hero {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-art {
+        min-height: 350px;
+    }
+
+    .chat-bubble {
+        font-size: 11px;
+        padding: 9px 12px;
+    }
+
+    .navlinks {
+        gap: 15px;
+    }
+}
+
+@media(max-width:650px) {
+    .container {
+        width: 90%;
+    }
+
+    nav {
+        min-height: 70px;
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .brand img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .navlinks {
+        display: none;
+    }
+    .nav-actions {
+        gap: 6px;
+    }
+    .theme-btn {
+        padding: 9px 11px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 45px 0 60px;
+        gap: 35px;
+    }
+
+    h1 {
+        font-size: clamp(46px,12vw,66px);
+        letter-spacing: -2.5px;
+    }
+
+    .hero-art {
+        min-height: 340px;
+    }
+
+    .hero-image {
+        max-width: 100%;
+    }
+
+    .bubble-one {
+        left: 0;
+        top: 5%;
+    }
+
+    .bubble-two {
+        right: 0;
+        top: 27%;
+    }
+
+    .bubble-three {
+        left: 0;
+        bottom: 8%;
+    }
+
+    .analyzer-section {
+        border-radius: 22px;
+        padding: 55px 0;
+    }
+
+    .analyzer-layout {
+        width: 90%;
+    }
+
+    .input-area {
+        padding: 20px;
+    }
+
+    .result-grid,.steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .results-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .controls .btn {
+        width: 100%;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+/* === Tema baru === */
+:root{--bg:#e9e9e9;--surface:#fff;--surface2:#dedede;--text:#1b2038;--muted:#4f5468;--line:#1b2038;--purple:#6b38b8;--lilac:#b487ea;--lime:#d7f57a;--navy:#1b2038;--gradient:linear-gradient(#b487ea,#b487ea);--shadow:5px 6px 0 #1b2038}
+:root[data-theme="dark"]{--bg:#12152a;--surface:#1f2442;--surface2:#2c3257;--text:#f5f4ff;--muted:#bcc0da;--line:#8d92bd;--purple:#c9a6f5;--shadow:5px 6px 0 #05060f}
+.container{width:min(1280px,94%)}
+.brand-name,.brand-name span{background:none;color:var(--text)}
+.navlinks{border:2px solid var(--line);border-radius:40px;padding:5px;gap:4px;color:var(--text)}
+.navlinks a{padding:7px 18px;border-radius:30px}.navlinks a:first-child,.navlinks a:hover{background:var(--lilac);color:#1b2038}
+.theme-btn,.language-switch{border:2px solid var(--line)}
+.language-switch button.active,.btn-primary,.step-number{background:var(--lilac);color:#1b2038}
+.btn-primary{border:2px solid #1b2038;box-shadow:3px 4px 0 #1b2038}
+.hero{grid-template-columns:1fr minmax(0,1.3fr) 1fr;min-height:0;gap:28px;padding:18px 0 56px;align-items:center}
+h1{font-size:clamp(34px,3.6vw,54px);font-weight:500;letter-spacing:-1px;margin:14px 0}
+h1 .serif{font-family:inherit;font-style:normal;font-weight:800;background:none;color:var(--text);-webkit-text-fill-color:currentColor;border-bottom:8px solid var(--lime)}
+.eyebrow{background:var(--lime);color:#1b2038}
+.input-area{border:2px solid var(--line);box-shadow:var(--shadow);padding:22px}
+.input-area label{margin:10px 0 6px}textarea{min-height:120px}
+.foto{margin:0;position:relative;background:var(--lime);border-radius:28px;padding:14px 0 0 14px}
+.foto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:38% center;border:2px solid #1b2038;border-radius:22px;box-shadow:var(--shadow)}
+.foto i{position:absolute;top:-30px;right:-6px;font-style:normal;font-size:56px;color:var(--lilac);text-shadow:3px 3px 0 #1b2038}
+#results{margin:0 0 56px;scroll-margin-top:20px}
+.result-card,.step-card{border:2px solid var(--line);box-shadow:var(--shadow)}
+.fill{background:linear-gradient(90deg,#b487ea,#6b38b8)}
+.how-section{padding:30px 0 60px}
+.pita{background:var(--navy);color:#fff;text-align:center;border-radius:28px;padding:48px 20px}
+.pita h2{font-weight:400;font-size:clamp(28px,4vw,44px);margin:0 0 16px}.pita h2 b{display:block}
+.pita .art-caption{position:static;display:inline-block;background:var(--lime);color:#1b2038;padding:4px 18px}
+footer{background:var(--navy);color:#c9cce0;border:0;border-radius:24px;padding:28px;margin:24px 0}
+footer .brand,footer .brand-name,footer .brand-name span{color:#fff}
+@media(max-width:1000px){.hero{grid-template-columns:1fr;gap:20px}#analyzer{order:-1}.foto{max-width:420px;margin:auto}.foto img{aspect-ratio:4/3}.hias{display:none}.steps-grid{grid-template-columns:1fr}}
+
+footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "brand connect" "tagline connect" "disclaimer disclaimer";
+    align-items: center;
+    gap: 6px 24px;
+    padding: 28px 32px;
+}
+footer .brand { grid-area: brand; justify-self: start; }
+footer .tagline { grid-area: tagline; }
+footer .connect { grid-area: connect; }
+footer .connect a { color: var(--lime); font-weight: 700; }
+footer .disclaimer {
+    grid-area: disclaimer;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #ffffff26;
+    text-align: center;
+}
+@media (max-width: 650px) {
+    footer {
+        grid-template-columns: 1fr;
+        grid-template-areas: "brand" "tagline" "connect" "disclaimer";
+        justify-items: center;
+        text-align: center;
+    }
+    footer .brand { justify-self: center; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<nav>
+    <a href="#home" class="brand">
+        <img src="assets/logo-chatvibez.svg" alt="ChatVibez Logo">
+        <span class="brand-name">Chat<span>Vibez</span></span>
+    </a>
+
+    <div class="navlinks">
+        <a href="#home" id="navHome">Home</a>
+        <a href="#analyzer" id="navAnalyzer">Analyzer</a>
+        <a href="#how" id="navHow">How it works</a>
+    </div>
+
+    <div class="nav-actions">
+        <div class="language-switch" aria-label="Language">
+            <button type="button" id="langID" class="active" aria-pressed="true">ID</button>
+            <button type="button" id="langEN" aria-pressed="false">EN</button>
+        </div>
+        <button class="theme-btn" id="themeBtn">
+            ☾ <span id="themeLabel">Mode gelap</span>
+        </button>
+    </div>
+</nav>
+
+
+
+<header class="hero" id="home">
+<div class="hero-content">
+
+        <span class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Asisten komunikasi berbasis AI
+        </span>
+
+        <h1>
+            Say it with<br>
+            the <span class="serif">right vibe.</span>
+        </h1>
+
+        <p class="hero-description">
+            Every message has a feeling behind it.
+            Understand your tone, discover your emotions,
+            and communicate with more empathy.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#analyzer" class="btn btn-primary">
+                Coba ChatVibez ↗
+            </a>
+
+            <a href="#how" class="btn btn-outline">
+                Jelajahi fitur
+            </a>
+        </div>
+
+        <p class="hero-note">
+            ✦ Periksa nada pesan sebelum mengirimnya.
+        </p>
+
+    </div>
+
+
+    
+<div id="analyzer"><div hidden>
+
+    <div class="section-heading">
+
+        <h2>
+            Let's check your <em>vibe.</em>
+        </h2>
+
+        <p>
+            Write your message and let ChatVibez help you
+            understand how it might sound.
+        </p>
+
+    </div>
+
+
+    </div>
+<i class="hias h1a">✦</i><i class="hias h2a">✦</i>
+<div class="input-area">
+
+            <div class="panel-title">
+                <h3>Analyze your message</h3>
+                <span class="step">01 / INPUT</span>
+            </div>
+
+            <label for="context">
+                Konteks komunikasi
+            </label>
+
+            <select id="context">
+                <option value="umum">Komunikasi umum</option>
+                <option value="dosen">Pesan ke dosen</option>
+                <option value="atasan">Pesan ke atasan</option>
+                <option value="klien">Pesan ke klien</option>
+                <option value="teman">Pesan ke teman</option>
+            </select>
+
+            <label for="textInput">
+                Pesan kamu
+            </label>
+
+            <textarea
+                id="textInput"
+                maxlength="2000"
+                placeholder="Ketik pesanmu di sini... 💬"
+            ></textarea>
+
+            <div class="controls">
+
+                <span class="hint">
+                    <span id="count">0</span>/2000 karakter
+                </span>
+
+                <button class="btn btn-primary" id="analyzeBtn">
+                    Analisis pesanku ✦
+                </button>
+
+            </div>
+
+            <p id="status" role="status" aria-live="polite"></p>
+
+        </div>
+
+
+        </div>
+<figure class="foto"><i>✦</i><img src="assets/hero-person.jpg" alt="Perempuan tersenyum sambil mengetik di ponsel"></figure>
+</header>
+<section id="results" hidden>
+
+            <div class="results-head">
+                <h2>Your analysis</h2>
+                <span class="step">02 / RESULT</span>
+            </div>
+
+            <div class="result-grid">
+
+                <article class="result-card">
+
+                    <h3>✦ Communication tone</h3>
+
+                    <div class="dominant" id="toneLabel">—</div>
+
+                    <p class="muted" id="toneConfidence"></p>
+
+                    <div id="toneScores"></div>
+
+                </article>
+
+
+                <article class="result-card">
+
+                    <h3>♡ Emotion insight</h3>
+
+                    <div id="emotionUnavailable">
+                        Model emosi belum tersedia.
+                    </div>
+
+                    <div id="emotionContent" hidden>
+
+                        <div class="dominant" id="emotionLabel">—</div>
+
+                        <p class="muted" id="emotionConfidence"></p>
+
+                        <div id="emotionScores"></div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="result-card">
+
+                    <h3>⚠ Phrases to notice</h3>
+
+                    <div id="flags"></div>
+
+                </article>
+
+
+                <article class="result-card">
+
+                    <h3>✧ Suggested revision</h3>
+
+                    <div class="suggestion-box">
+
+                        <div class="suggestion-text" id="suggestionText">
+                            Hasil revisi pesan akan muncul di sini.
+                        </div>
+
+                        <button
+                            class="copy-btn"
+                            id="copyRevision"
+                            type="button"
+                            hidden
+                        >
+                            ⧉ Salin revisi
+                        </button>
+
+                    </div>
+
+                    <p class="notice" id="revisionNotice"></p>
+
+                </article>
+
+            </div>
+
+            <p class="notice" id="notice"></p>
+
+        </section>
+
+<section class="how-section" id="how">
+
+    <div class="section-heading">
+
+        <h2>
+            Better words,<br>
+            <em>better connections.</em>
+        </h2>
+
+        <p>
+            Sedikit kesadaran dapat membawa perubahan besar
+            dalam cara kita berkomunikasi.
+        </p>
+
+    </div>
+
+
+    <div class="steps-grid">
+
+        <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Write your message</h3>
+            <p>
+                Type or paste the message you want to send
+                to someone.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>Understand your vibe</h3>
+            <p>
+                Discover the tone and emotions detected
+                in your message.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Communicate better</h3>
+            <p>
+                Review potential red flags and suggested
+                revisions before sending your message.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section class="pita"><h2>Say it with the <b>right vibe</b></h2><span class="art-caption">GOOD VIBES ONLY ♡</span></section>
+<footer>
+    <a href="#home" class="brand">
+        <img src="assets/logo-chatvibez.svg" alt="ChatVibez Logo">
+        <span class="brand-name">Chat<span>Vibez</span></span>
+    </a>
+    <span class="tagline">Check the tone before you send. ♡</span>
+    <span class="disclaimer">AI predictions are suggestions, not certainty.</span>
+    <span class="connect">Connect with me:
+        <a href="https://github.com/raasrtaa" target="_blank" rel="noopener">@raasrtaa</a>
+    </span>
+</footer>
+
+
+</div>
+
+
+<script>
+/* =========================
+   API CONFIGURATION
+========================= */
+const API = "http://127.0.0.1:8000/analyze";
+const $ = id => document.getElementById(id);
+
+let latestRevision = "";
+let currentLanguage = "id";
+
+/* Semua teks antarmuka mengikuti bahasa yang dipilih. Tagline utama tetap: "Say it with the right vibe." */
+const translations = {
+  id: {
+    navHome:"Beranda", navAnalyzer:"Analisis", navHow:"Cara Kerja", themeDark:"Mode Gelap", themeLight:"Mode Terang",
+    eyebrow:"Asisten komunikasi berbasis AI", heroDescription:"Setiap pesan memiliki perasaan di baliknya. Pahami nada bicaramu, kenali emosimu, dan berkomunikasilah dengan lebih empati.",
+    tryButton:"Coba ChatVibez ↗", exploreButton:"Jelajahi Fitur", heroNote:"✦ Periksa nada pesan sebelum mengirimnya.",
+    bubble1:"Hai! Apa kabar?", bubble2:"Senang sekali!", bubble3:"  Ayo ngobrol!", artCaption:"HANYA VIBRASI POSITIF ♡",
+    analyzerTitle:"Mari Periksa Vibe-mu.", analyzerDescription:"Tulis pesanmu dan biarkan ChatVibez membantumu memahami bagaimana pesan tersebut terdengar.",
+    inputTitle:"Analisis Pesanmu", inputStep:"01 / MASUKAN", contextLabel:"Konteks Komunikasi", contextGeneral:"Komunikasi Umum", contextLecturer:"Pesan ke Dosen", contextBoss:"Pesan ke Atasan", contextClient:"Pesan ke Klien", contextFriend:"Pesan ke Teman",
+    messageLabel:"Pesan Kamu", placeholder:"Ketik pesanmu di sini...", characters:"karakter", analyzeButton:"Analisis Pesanku ✦",
+    resultTitle:"Hasil Analisis", resultStep:"02 / HASIL", toneTitle:"✦ Nada Komunikasi", emotionTitle:"♡ Gambaran Emosi", flagsTitle:"⚠ Frasa yang Perlu Diperhatikan", revisionTitle:"✧ Saran Revisi",
+    emotionNotAvailable:"Model emosi belum tersedia.", revisionPlaceholder:"Hasil revisi pesan akan muncul di sini.", copyRevision:"⧉ Salin Revisi", copied:"✓ Berhasil disalin",
+    score:"Skor prediksi tertinggi: ", modelUnavailable:"Model belum tersedia", toneNotLoaded:"Model nada komunikasi belum dimuat.",
+    noFlags:"Tidak ditemukan frasa dari daftar tanda peringatan. Namun, tetap perhatikan konteks pesan.", revisionInfo:"Revisi ini merupakan alternatif saran. Periksa kembali sebelum digunakan.", noRevision:"Tidak ada saran revisi untuk pesan ini.",
+    notice:"Hasil analisis merupakan prediksi model, bukan penilaian pasti atas niat pengirim.", emptyInput:"Masukkan teks terlebih dahulu.", analyzing:"Pesan sedang dianalisis...", apiError:"Tidak dapat menghubungi API: ", backendHint:". Pastikan backend FastAPI sedang berjalan.", noClipboard:"Penyalinan otomatis tidak tersedia. Silakan salin teks secara manual.",
+    howTitle:"Kata yang Lebih Baik, Hubungan yang Lebih Baik.", awareness:"Sedikit kesadaran dapat membawa perubahan besar dalam cara kita berkomunikasi.",
+    step1Title:"Tulis Pesanmu", step1Text:"Ketik atau tempel pesan yang ingin kamu kirim kepada seseorang.", step2Title:"Pahami Vibe Pesanmu", step2Text:"Kenali nada dan emosi yang terdeteksi dalam pesanmu.", step3Title:"Berkomunikasi Lebih Baik", step3Text:"Periksa potensi tanda peringatan dan saran revisi sebelum mengirim pesan.",
+    footerTagline:"Periksa nada pesan sebelum mengirimnya. ♡", footerDisclaimer:"Prediksi AI merupakan saran, bukan kepastian.",
+    toneLabels:{aggressive:"Agresif",passive_aggressive:"Pasif-agresif",anxious:"Cemas",polite:"Sopan",professional:"Profesional",neutral:"Netral",too_direct:"Terlalu langsung",marah:"Marah",cemas:"Cemas",sayang:"Sayang",sedih:"Sedih",senang:"Senang"},
+    emotionLabels:{anger:"Marah",anxiety:"Cemas",happy:"Senang",love:"Sayang",neutral:"Netral",sadness:"Sedih"}
+  },
+  en: {
+    navHome:"Home", navAnalyzer:"Analyzer", navHow:"How It Works", themeDark:"Dark Mode", themeLight:"Light Mode",
+    eyebrow:"AI-powered communication assistant", heroDescription:"Every message has a feeling behind it. Understand your tone, discover your emotions, and communicate with more empathy.",
+    tryButton:"Try ChatVibez ↗", exploreButton:"Explore Features", heroNote:"✦ Check the tone before you send.",
+    bubble1:"Hey there!", bubble2:" Feeling good!", bubble3:"♡ Let's talk!", artCaption:"GOOD VIBES ONLY ♡",
+    analyzerTitle:"Let's Check Your Vibe.", analyzerDescription:"Write your message and let ChatVibez help you understand how it might sound.",
+    inputTitle:"Analyze Your Message", inputStep:"01 / INPUT", contextLabel:"Communication Context", contextGeneral:"General Communication", contextLecturer:"Message to Lecturer", contextBoss:"Message to Supervisor", contextClient:"Message to Client", contextFriend:"Message to Friend",
+    messageLabel:"Your Message", placeholder:"Type your message here... ", characters:"characters", analyzeButton:"Analyze My Message ✦",
+    resultTitle:"Your Analysis", resultStep:"02 / RESULT", toneTitle:"✦ Communication Tone", emotionTitle:"♡ Emotion Insight", flagsTitle:"⚠ Phrases to Notice", revisionTitle:"✧ Suggested Revision",
+    emotionNotAvailable:"Emotion model is not available.", revisionPlaceholder:"Your revised message will appear here.", copyRevision:"⧉ Copy Revision", copied:"✓ Copied successfully",
+    score:"Highest prediction score: ", modelUnavailable:"Model unavailable", toneNotLoaded:"Communication tone model has not been loaded.",
+    noFlags:"No phrases from the warning list were found. However, always consider the message context.", revisionInfo:"This revision is an alternative suggestion. Review it before using.", noRevision:"There is no revision suggestion for this message.",
+    notice:"The analysis is a model prediction, not a definite judgment of the sender's intention.", emptyInput:"Please enter some text first.", analyzing:"Analyzing your message...", apiError:"Unable to contact the API: ", backendHint:". Make sure the FastAPI backend is running.", noClipboard:"Automatic copying is unavailable. Please copy the text manually.",
+    howTitle:"Better Words, Better Connections.", awareness:"A little awareness can make a big difference in the way we communicate.",
+    step1Title:"Write Your Message", step1Text:"Type or paste the message you want to send to someone.", step2Title:"Understand Your Vibe", step2Text:"Discover the tone and emotions detected in your message.", step3Title:"Communicate Better", step3Text:"Review potential warning signs and suggested revisions before sending your message.",
+    footerTagline:"Check the tone before you send. ♡", footerDisclaimer:"AI predictions are suggestions, not certainty.",
+    toneLabels:{aggressive:"Aggressive",passive_aggressive:"Passive-aggressive",anxious:"Anxious",polite:"Polite",professional:"Professional",neutral:"Neutral",too_direct:"Too direct",marah:"Angry",cemas:"Anxious",sayang:"Affectionate",sedih:"Sad",senang:"Happy"},
+    emotionLabels:{anger:"Anger",anxiety:"Anxiety",happy:"Happy",love:"Love",neutral:"Neutral",sadness:"Sadness"}
+  }
+};
+function t(key) {
+    return translations[currentLanguage][key] ?? translations.en[key] ?? key;
+}
+
+function formatLabel(label, type = "tone") {
+    if (!label) return "—";
+    const normalized = String(label).toLowerCase().replaceAll("-", "_");
+    const dictionary = type === "emotion"
+        ? translations[currentLanguage].emotionLabels
+        : translations[currentLanguage].toneLabels;
+
+    return dictionary[normalized] ||
+        normalized.replaceAll("_", " ").replace(/\b\w/g, char => char.toUpperCase());
+}
+
+function setLanguage(language) {
+  currentLanguage = language === "en" ? "en" : "id";
+  const d = translations[currentLanguage];
+  document.documentElement.lang = currentLanguage;
+  $("langID").classList.toggle("active", currentLanguage === "id");
+  $("langEN").classList.toggle("active", currentLanguage === "en");
+  $("langID").setAttribute("aria-pressed", String(currentLanguage === "id"));
+  $("langEN").setAttribute("aria-pressed", String(currentLanguage === "en"));
+  ["navHome","navAnalyzer","navHow"].forEach(id => $(id).textContent = d[id]);
+  $("themeLabel").textContent = theme === "dark" ? d.themeLight : d.themeDark;
+  document.querySelector(".eyebrow").lastChild.textContent = " " + d.eyebrow;
+  document.querySelector(".hero-description").textContent = d.heroDescription;
+  document.querySelector(".hero-buttons .btn-primary").textContent = d.tryButton;
+  document.querySelector(".hero-buttons .btn-outline").textContent = d.exploreButton;
+  document.querySelector(".hero-note").textContent = d.heroNote;
+  const bubbles = document.querySelectorAll(".chat-bubble");
+  bubbles.forEach((el,i) => el.textContent = d["bubble"+(i+1)]);
+  document.querySelector(".art-caption").textContent = d.artCaption;
+  document.querySelector("#analyzer .section-heading h2").innerHTML = currentLanguage === "id" ? "Mari Periksa <em>Vibe-mu.</em>" : "Let's Check Your <em>Vibe.</em>";
+  document.querySelector("#analyzer .section-heading p").textContent = d.analyzerDescription;
+  document.querySelector(".panel-title h3").textContent = d.inputTitle;
+  document.querySelector(".panel-title .step").textContent = d.inputStep;
+  $("context").previousElementSibling.textContent = d.contextLabel;
+  [d.contextGeneral,d.contextLecturer,d.contextBoss,d.contextClient,d.contextFriend].forEach((v,i) => $("context").options[i].textContent = v);
+  $("textInput").previousElementSibling.textContent = d.messageLabel;
+  $("textInput").placeholder = d.placeholder;
+  $("analyzeBtn").textContent = d.analyzeButton;
+  $("count").nextSibling.textContent = "/2000 " + d.characters;
+  document.querySelector(".results-head h2").textContent = d.resultTitle;
+  document.querySelector(".results-head .step").textContent = d.resultStep;
+  const resultHeadings = document.querySelectorAll(".result-card h3");
+  [d.toneTitle,d.emotionTitle,d.flagsTitle,d.revisionTitle].forEach((v,i) => resultHeadings[i].textContent = v);
+  $("emotionUnavailable").textContent = d.emotionNotAvailable;
+  $("suggestionText").textContent = latestRevision || d.revisionPlaceholder;
+  $("copyRevision").textContent = d.copyRevision;
+  document.querySelector("#how .section-heading h2").innerHTML = currentLanguage === "id" ? 'Kata yang Lebih Baik,<br><em>Hubungan yang Lebih Baik.</em>' : 'Better Words,<br><em>Better Connections.</em>';
+  document.querySelector("#how .section-heading p").textContent = d.awareness;
+  const cards = document.querySelectorAll(".step-card");
+  [d.step1Title,d.step2Title,d.step3Title].forEach((v,i) => cards[i].querySelector("h3").textContent = v);
+  [d.step1Text,d.step2Text,d.step3Text].forEach((v,i) => cards[i].querySelector("p").textContent = v);
+  const footerSpans = document.querySelectorAll("footer > span");
+  footerSpans[0].textContent = d.footerTagline;
+  footerSpans[1].textContent = d.footerDisclaimer;
+  if ($("toneLabel").dataset.raw) $("toneLabel").textContent = formatLabel($("toneLabel").dataset.raw,"tone");
+  if ($("emotionLabel").dataset.raw) $("emotionLabel").textContent = formatLabel($("emotionLabel").dataset.raw,"emotion");
+  if ($("toneConfidence").dataset.value) $("toneConfidence").textContent = d.score + $("toneConfidence").dataset.value + "%";
+  if ($("emotionConfidence").dataset.value) $("emotionConfidence").textContent = d.score + $("emotionConfidence").dataset.value + "%";
+  if ($("status").dataset.state === "empty") $("status").textContent = d.emptyInput;
+  if ($("status").dataset.state === "analyzing") $("status").textContent = d.analyzing;
+  if ($("revisionNotice").dataset.state === "info") $("revisionNotice").textContent = d.revisionInfo;
+  if ($("revisionNotice").dataset.state === "none") $("revisionNotice").textContent = d.noRevision;
+  if ($("notice").dataset.default === "true") $("notice").textContent = d.notice;
+  if (lastToneScores) renderScores("toneScores",lastToneScores,"tone");
+  if (lastEmotionScores) renderScores("emotionScores",lastEmotionScores,"emotion");
+  if (lastRedFlags) renderFlags(lastRedFlags);
+}
+
+$("langID").addEventListener("click", () => setLanguage("id"));
+$("langEN").addEventListener("click", () => setLanguage("en"));
+
+/* =========================
+   LIGHT / DARK MODE
+========================= */
+let theme = "light";
+try {
+    theme = localStorage.getItem("chatvibez-theme") ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+} catch {}
+
+function setTheme(value) {
+    theme = value;
+    document.documentElement.dataset.theme = value;
+    $("themeLabel").textContent = theme === "dark"
+        ? t("themeLight")
+        : t("themeDark");
+    $("themeBtn").firstChild.textContent = value === "dark" ? "☀ " : "☾ ";
+    try {
+        localStorage.setItem("chatvibez-theme", value);
+    } catch {}
+}
+setTheme(theme);
+$("themeBtn").addEventListener("click", () => {
+    setTheme(theme === "dark" ? "light" : "dark");
+});
+
+/* =========================
+   CHARACTER COUNTER
+========================= */
+$("textInput").addEventListener("input", () => {
+    $("count").textContent = $("textInput").value.length;
+});
+
+/* =========================
+   RENDER SCORE BARS
+========================= */
+let lastToneScores = null;
+let lastEmotionScores = null;
+let lastRedFlags = null;
+
+function renderScores(target, scores, type = "tone") {
+    const box = $(target);
+    box.replaceChildren();
+    if (!scores) return;
+
+    Object.entries(scores)
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([name, value]) => {
+            const row = document.createElement("div");
+            row.className = "score-row";
+
+            const label = document.createElement("span");
+            label.textContent = formatLabel(name, type);
+
+            const track = document.createElement("div");
+            track.className = "track";
+
+            const fill = document.createElement("div");
+            fill.className = "fill";
+            fill.style.width = Math.max(0, Math.min(100, value * 100)) + "%";
+            track.append(fill);
+
+            const percentage = document.createElement("b");
+            percentage.textContent = Math.round(value * 100) + "%";
+
+            row.append(label, track, percentage);
+            box.append(row);
+        });
+}
+
+/* =========================
+   RENDER RED FLAGS
+========================= */
+function renderFlags(items) {
+    const box = $("flags");
+    box.replaceChildren();
+    lastRedFlags = items || [];
+
+    if (items && items.length > 0) {
+        items.forEach(item => {
+            const wrapper = document.createElement("div");
+            wrapper.className = "flag";
+
+            const phrase = document.createElement("strong");
+            phrase.textContent = "“" + item.phrase + "”";
+
+            const reason = document.createElement("div");
+            reason.textContent = item.reason;
+
+            wrapper.append(phrase, reason);
+            box.append(wrapper);
+        });
+    } else {
+        const message = document.createElement("p");
+        message.className = "muted";
+        message.textContent = t("noFlags");
+        box.append(message);
+    }
+}
+
+/* =========================
+   ANALYZE MESSAGE
+========================= */
+$("analyzeBtn").addEventListener("click", async () => {
+    const teks = $("textInput").value.trim();
+
+    if (!teks) {
+        $("status").dataset.state = "empty";
+        $("status").textContent = t("emptyInput");
+        $("textInput").focus();
+        return;
+    }
+
+    $("analyzeBtn").disabled = true;
+    $("status").dataset.state = "analyzing";
+    $("status").textContent = t("analyzing");
+    $("results").hidden = true;
+
+    try {
+        const response = await fetch(API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                teks: teks,
+                konteks: $("context").value
+            })
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(errorData.detail || "API error");
+        }
+
+        const data = await response.json();
+        const bahasa = data.language && data.language.language;
+        if (bahasa === "id" || bahasa === "en") setLanguage(bahasa);
+
+        /* TONE */
+        if (data.tone) {
+            const rawTone = data.tone.label;
+            $("toneLabel").dataset.raw = rawTone;
+            $("toneLabel").textContent = formatLabel(rawTone, "tone");
+
+            const confidence = Math.round(data.tone.confidence * 100);
+            $("toneConfidence").dataset.value = confidence;
+            $("toneConfidence").textContent = t("score") + confidence + "%";
+            if (data.tone.source === "rule") {
+                $("toneConfidence").dataset.value = "";
+                $("toneConfidence").textContent = currentLanguage === "en" ? "Based on keyword rules" : "Berdasarkan aturan kata kunci";
+            }
+
+            lastToneScores = data.tone.scores;
+            renderScores("toneScores", lastToneScores, "tone");
+        } else {
+            $("toneLabel").dataset.raw = "";
+            $("toneLabel").textContent = t("modelUnavailable");
+            $("toneConfidence").textContent = t("toneNotLoaded");
+            $("toneScores").replaceChildren();
+            lastToneScores = null;
+        }
+
+        /* EMOTION */
+        if (data.emotion) {
+            $("emotionUnavailable").hidden = true;
+            $("emotionContent").hidden = false;
+
+            $("emotionLabel").dataset.raw = data.emotion.label;
+            $("emotionLabel").textContent = formatLabel(data.emotion.label, "emotion");
+
+            const confidence = Math.round(data.emotion.confidence * 100);
+            $("emotionConfidence").dataset.value = confidence;
+            $("emotionConfidence").textContent = t("score") + confidence + "%";
+            if (data.emotion.source === "rule") {
+                $("emotionConfidence").dataset.value = "";
+                $("emotionConfidence").textContent = currentLanguage === "en" ? "Based on keyword rules" : "Berdasarkan aturan kata kunci";
+            }
+
+            lastEmotionScores = data.emotion.scores;
+            renderScores("emotionScores", lastEmotionScores, "emotion");
+        } else {
+            $("emotionUnavailable").hidden = false;
+            $("emotionContent").hidden = true;
+            lastEmotionScores = null;
+        }
+
+        /* RED FLAGS */
+        renderFlags(data.red_flags);
+
+        /* SUGGESTED REVISION */
+        let revision = data.revised_text || data.revision || data.rewritten_text || "";
+        if (revision.toLowerCase() === teks.toLowerCase()) revision = "";
+        latestRevision = revision;
+
+        if (revision.trim()) {
+            $("suggestionText").textContent = revision;
+            $("copyRevision").hidden = false;
+            $("revisionNotice").dataset.state = "info";
+            $("revisionNotice").textContent = t("revisionInfo");
+        } else {
+            $("suggestionText").textContent = t("noRevision");
+            $("copyRevision").hidden = true;
+            $("revisionNotice").dataset.state = "none";
+            $("revisionNotice").textContent = "";
+        }
+
+        /* NOTICE */
+        $("notice").textContent = [data.suggestion, data.notice || t("notice")].filter(Boolean).join(" ");
+        $("notice").dataset.default = data.notice ? "false" : "true";
+
+        $("results").hidden = false;
+        $("status").textContent = "";
+        $("status").dataset.state = "";
+
+        $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+
+    } catch (error) {
+        console.error(error);
+        $("status").dataset.state = "error";
+        $("status").textContent = t("apiError") + error.message + t("backendHint");
+    } finally {
+        $("analyzeBtn").disabled = false;
+    }
+});
+
+/* =========================
+   COPY REVISION
+========================= */
+$("copyRevision").addEventListener("click", async () => {
+    if (!latestRevision) return;
+
+    try {
+        await navigator.clipboard.writeText(latestRevision);
+        $("copyRevision").textContent = t("copied");
+        setTimeout(() => {
+            $("copyRevision").textContent = t("copyRevision");
+        }, 1800);
+    } catch (error) {
+        $("revisionNotice").textContent = t("noClipboard");
+    }
+});
+
+/* Default language: Indonesian */
+setLanguage("id");
+</script>
+
+</body>
+</html>
