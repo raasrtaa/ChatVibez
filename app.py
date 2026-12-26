@@ -414,20 +414,47 @@ def get_suggestion(tone, language):
 # =========================================================
 
 
+
+def normalize_context(context):
+    """Normalize frontend communication context."""
+
+    aliases = {
+        "general communication": "umum",
+        "message to lecturer": "dosen",
+        "message to supervisor": "atasan",
+        "message to client": "klien",
+        "message to friend": "teman",
+
+        "umum": "umum",
+        "dosen": "dosen",
+        "atasan": "atasan",
+        "klien": "klien",
+        "teman": "teman"
+    }
+
+    key = (context or "umum").strip().lower()
+    return aliases.get(key, "umum")
+
+
 def rewrite_message(text, context, language):
+    """Rewrite message according to language and communication context."""
 
     try:
+        normalized_context = normalize_context(context)
+
         if language == "en":
-            revised_text = revisi_en(text, context)
+            revised_text = revisi_en(text, normalized_context)
+
         elif language == "id":
-            revised_text = revisi(text, context)
+            revised_text = revisi(text, normalized_context)
+
         else:
             return {
                 "revised_text": text,
                 "rewrite_status": "not_supported"
             }
 
-        if not isinstance(revised_text, str):
+        if not isinstance(revised_text, str) or not revised_text.strip():
             revised_text = text
 
         status = (

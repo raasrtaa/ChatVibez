@@ -1243,8 +1243,7 @@ $("langEN").addEventListener("click", () => setLanguage("en"));
 ========================= */
 let theme = "light";
 try {
-    theme = localStorage.getItem("chatvibez-theme") ||
-        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    theme = localStorage.getItem("chatvibez-theme") || "light";
 } catch {}
 
 function setTheme(value) {

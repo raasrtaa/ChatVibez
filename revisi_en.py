@@ -1,34 +1,136 @@
-"""Rule-based English rewrite that follows the communication context."""
-import re
 
-PHRASES = [
-    (r"don't make excuses[.!]*", "Could you help me understand the situation?"),
-    (r"you are useless|you're useless", "I'm having difficulty with this and would appreciate your help"),
-    (r"why are you so slow[?!]*", "Could you let me know when this might be ready?"),
-    (r"whatever you want", "I'm open to your preference"),
-    (r"i(?:'ve| have) told you a hundred times", "as I mentioned earlier"),
-    (r"\byou must\b", "could you please"),
-    (r"^(send|give|fix|reply|change|call)\b", lambda m: "could you please " + m[1].lower()),
-    (r"^when can i (?:meet|see) you", "when would be a convenient time to meet you"),
-]
-FORMAL = {"dosen": "Professor", "atasan": "Sir/Madam", "klien": "Sir/Madam"}
+"""Rule-based English message revision.
+Free, bilingual-compatible, and suitable for deployment without an API.
+"""
+import re
 
 
 def revisi_en(text, context="umum"):
-    out = text.strip()
-    for pattern, new in PHRASES:
-        out = re.sub(pattern, new, out, flags=re.IGNORECASE)
-    if out.lower().startswith("could you") and out[-1] not in "?":
-        out = out.rstrip(".!") + "?"
-    out = re.sub(r"!+", ".", out)
-    out = out[:1].upper() + out[1:]
-    if context in FORMAL and out:
-        for short, full in (("gonna", "going to"), ("wanna", "want to"), ("u", "you"), ("pls", "please")):
-            out = re.sub(rf"\b{short}\b", full, out, flags=re.IGNORECASE)
-        if not re.match(r"(dear|hello|hi\b|good (morning|afternoon|evening))", out, re.IGNORECASE):
-            if re.match(r"(When|Could|Can|Would|What|Please)\b", out):
-                out = out[0].lower() + out[1:]
-            out = f"Dear {FORMAL[context]}, {out}"
-        if "thank" not in out.lower():
-            out += ("" if out[-1] in ".?" else ".") + " Thank you."
-    return out
+    if not isinstance(text, str) or not text.strip():
+        return text
+
+    hasil = text.strip()
+    konteks = (context or "umum").strip().lower()
+
+    # Normalize context aliases
+    aliases = {
+        "message to lecturer": "dosen",
+        "message to supervisor": "atasan",
+        "message to client": "klien",
+        "message to friend": "teman",
+        "general communication": "umum",
+    }
+    konteks = aliases.get(konteks, konteks)
+
+    formal = konteks in ("dosen", "atasan", "klien")
+
+    # Remove existing greetings to prevent duplicated greetings
+    hasil = re.sub(
+        r"^(?:dear\s+(?:professor|sir|madam|mr\.?|mrs\.?|ms\.?)|"
+        r"hello(?:\s+(?:professor|sir|madam))?|"
+        r"hi(?:\s+(?:professor|sir|madam))?|"
+        r"hey(?:\s+(?:professor|sir|madam))?)\s*[,.:!]?\s*",
+        "",
+        hasil,
+        flags=re.IGNORECASE
+    )
+
+    # Remove an existing closing to prevent duplication
+    hasil = re.sub(
+        r"\s*(?:thank you(?:\s+for your time)?|thanks)"
+        r"[.!]*$",
+        "",
+        hasil,
+        flags=re.IGNORECASE
+    ).strip()
+
+    # Improve common expressions
+    replacements = [
+        (
+            r"\bi need to talk to you\b",
+            "I would like to discuss something with you"
+        ),
+        (
+            r"\bi want to talk to you\b",
+            "I would like to speak with you"
+        ),
+        (
+            r"\bare you free today\b",
+            "would you be available today"
+        ),
+        (
+            r"\bare you free\b",
+            "would you be available"
+        ),
+        (
+            r"\bcan you help me\b",
+            "could you please help me"
+        ),
+        (
+            r"\bi want to ask\b",
+            "I would like to ask"
+        ),
+        (
+            r"\byou must\b",
+            "please"
+        ),
+        (
+            r"\bASAP\b",
+            "as soon as possible"
+        ),
+    ]
+
+    for pattern, replacement in replacements:
+        hasil = re.sub(
+            pattern,
+            replacement,
+            hasil,
+            flags=re.IGNORECASE
+        )
+
+    # Formal vocabulary adjustments
+    if formal:
+        informal_words = {
+            r"\bgonna\b": "going to",
+            r"\bwanna\b": "want to",
+            r"\bgotta\b": "have to",
+            r"\bu\b": "you",
+            r"\bpls\b": "please",
+            r"\bthx\b": "thank you",
+        }
+
+        for pattern, replacement in informal_words.items():
+            hasil = re.sub(
+                pattern,
+                replacement,
+                hasil,
+                flags=re.IGNORECASE
+            )
+
+    # Normalize spacing and punctuation
+    hasil = re.sub(r"\s+", " ", hasil).strip()
+    hasil = re.sub(r"\s+([,.?!])", r"\1", hasil)
+
+    if hasil:
+        hasil = hasil[0].upper() + hasil[1:]
+
+    # Add one appropriate greeting and closing
+    if formal:
+        if konteks == "dosen":
+            greeting = "Hello, Professor."
+        elif konteks == "atasan":
+            greeting = "Hello."
+        else:
+            greeting = "Hello."
+
+        if hasil:
+            hasil = f"{greeting} {hasil}"
+        else:
+            hasil = greeting
+
+        if not re.search(r"[.!?]$", hasil):
+            hasil += "."
+
+        hasil += " Thank you for your time."
+
+    return hasil

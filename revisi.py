@@ -64,39 +64,181 @@ def _rapikan(t):
     return re.sub(r"(^|[.?] )(\w)", lambda m: m[1] + m[2].upper(), t)
 
 
+
+def normalize_context(context):
+    """Normalize communication context from frontend."""
+
+    aliases = {
+        "general communication": "umum",
+        "message to lecturer": "dosen",
+        "message to supervisor": "atasan",
+        "message to client": "klien",
+        "message to friend": "teman",
+        "general": "umum",
+        "lecturer": "dosen",
+        "supervisor": "atasan",
+        "client": "klien",
+        "friend": "teman",
+    }
+
+    context = (context or "umum").strip().lower()
+    return aliases.get(context, context)
+
+
 def revisi(teks, konteks="umum"):
     hasil = teks.strip()
+
+    if not hasil:
+        return teks
+
+    konteks = normalize_context(konteks)
+
     if hasil.isupper():
         hasil = hasil.lower()
 
-    # permintaan ke keluarga: "ma, adek mau X" -> "Ma, adek boleh minta X?"
-    m = re.fullmatch(KELUARGA + r" (?:mau|pengen|minta) (.+?)[.!]*", hasil, re.IGNORECASE)
-    if m and konteks not in FORMAL:
-        return _rapikan(f"{m[1]}, {m[2]} boleh minta {m[3]}?")
+    # =====================================================
+    # 1. KHUSUS PESAN KEPADA DOSEN
+    # =====================================================
+
+    if konteks == "dosen":
+
+        # Contoh:
+        # Bu, saya mau ketemu ibu hari ini.
+        # Ibu ada waktu tidak?
+
+        pola_dosen = re.match(
+            r"^\s*(bu|ibu|pak|bapak)\s*,?\s*"
+            r"saya\s+(?:mau|ingin)\s+"
+            r"(?:ketemu|bertemu|menemui)\s+"
+            r"(?:ibu|bu|bapak|pak)?\s*"
+            r"(hari ini|besok|lusa|minggu ini)?"
+            r"[.!?]*\s*"
+            r"(?:ibu|bu|pak|bapak)\s+"
+            r"(?:ada|punya)\s+waktu\s*"
+            r"(?:tidak|nggak|enggak|gak|ga)?"
+            r"[.!?]*$",
+            hasil,
+            re.IGNORECASE
+        )
+
+        if pola_dosen:
+            sapaan = pola_dosen.group(1).lower()
+            waktu = pola_dosen.group(2)
+
+            if sapaan in ("bu", "ibu"):
+                nama_sapaan = "Bu"
+            else:
+                nama_sapaan = "Pak"
+
+            tambahan_waktu = f" {waktu}" if waktu else ""
+
+            return (
+                f"Selamat pagi, {nama_sapaan}. "
+                f"Mohon izin bertanya, apakah "
+                f"{nama_sapaan} memiliki waktu untuk saya temui"
+                f"{tambahan_waktu}? Terima kasih."
+            )
+
+    # =====================================================
+    # 2. ATURAN PENGGANTIAN FRASA
+    # =====================================================
 
     for pola, ganti in FRASA:
-        hasil = re.sub(pola, ganti, hasil, flags=re.IGNORECASE)
+        hasil = re.sub(
+            pola,
+            ganti,
+            hasil,
+            flags=re.IGNORECASE
+        )
+
+    # =====================================================
+    # 3. PEMBAKUAN BAHASA
+    # =====================================================
 
     if konteks != "teman":
         for pola, ganti in PEMBAKUAN:
-            hasil = re.sub(rf"\b(?:{pola})\b", ganti, hasil, flags=re.IGNORECASE)
+            hasil = re.sub(
+                rf"\b(?:{pola})\b",
+                ganti,
+                hasil,
+                flags=re.IGNORECASE
+            )
+
+    # =====================================================
+    # 4. BAHASA FORMAL
+    # =====================================================
 
     if konteks in FORMAL:
-        hasil = re.sub(r"\b(dong|sih|deh|nih|woy|lah|wkwk\w*)\b", "", hasil, flags=re.IGNORECASE)
-        hasil = re.sub(r"[A-Za-z]+", lambda m: GAUL.get(m[0].lower(), m[0]), hasil)
-        hasil = re.sub(r"\blagi (?=sakit|ada|di |sibuk|mengerjakan)", "sedang ", hasil, flags=re.IGNORECASE)
+
+        hasil = re.sub(
+            r"\b(dong|sih|deh|nih|woy|wkwk\w*)\b",
+            "",
+            hasil,
+            flags=re.IGNORECASE
+        )
+
+        hasil = re.sub(
+            r"[A-Za-z]+",
+            lambda m: GAUL.get(m[0].lower(), m[0]),
+            hasil
+        )
+
         for kata, baku in BAKU.items():
-            hasil = re.sub(rf"\b{kata}\b", baku, hasil, flags=re.IGNORECASE)
-        hasil = re.sub(r"\bAnda\b", "Bapak/Ibu", hasil)
+            hasil = re.sub(
+                rf"\b{kata}\b",
+                baku,
+                hasil,
+                flags=re.IGNORECASE
+            )
 
-    if konteks in FORMAL:
-        hasil = re.sub(r"\bjumpai\b", "menemui", hasil, flags=re.IGNORECASE)
+        hasil = re.sub(
+            r"\blagi (?=sakit|ada|di |sibuk|mengerjakan)",
+            "sedang ",
+            hasil,
+            flags=re.IGNORECASE
+        )
+
+        hasil = re.sub(
+            r"\bjumpai\b",
+            "temui",
+            hasil,
+            flags=re.IGNORECASE
+        )
+
+    # =====================================================
+    # 5. SAPAAN DAN PENUTUP
+    # =====================================================
+
     hasil = _rapikan(hasil)
+
     if konteks in FORMAL and hasil:
-        if not re.match(r"(selamat|assalam|halo|permisi)", hasil, re.IGNORECASE):
-            s = re.match(r"(pak|bu)\b[, ]*(.*)", hasil, re.IGNORECASE)
-            sapa, isi = (s[1].capitalize(), s[2]) if s else ("Ibu" if re.search(r"\bibu\b", hasil, re.I) else "Bapak" if re.search(r"\bbapak\b", hasil, re.I) else "Bapak/Ibu", hasil)
-            hasil = f"Permisi, {sapa}. " + isi[:1].upper() + isi[1:]
-        if "terima kasih" not in hasil.lower():
-            hasil += ("" if hasil[-1] in ".?" else ".") + " Terima kasih."
-    return hasil
+
+        # Deteksi sapaan yang sudah ada.
+        sudah_ada_sapaan = bool(
+            re.match(
+                r"^(selamat|assalam|halo|permisi|pak|bu|bapak|ibu)\b",
+                hasil,
+                re.IGNORECASE
+            )
+        )
+
+        if not sudah_ada_sapaan:
+
+            if re.search(r"\b(ibu|bu)\b", hasil, re.IGNORECASE):
+                sapaan = "Bu"
+            elif re.search(r"\b(bapak|pak)\b", hasil, re.IGNORECASE):
+                sapaan = "Pak"
+            else:
+                sapaan = "Bapak/Ibu"
+
+            hasil = f"Permisi, {sapaan}. {hasil}"
+
+        # Jangan menambahkan ucapan terima kasih dua kali.
+        if not re.search(
+            r"\b(terima kasih|makasih)\b",
+            hasil,
+            re.IGNORECASE
+        ):
+            hasil = hasil.rstrip(".!?") + ". Terima kasih."
+
+    return _rapikan(hasil)
