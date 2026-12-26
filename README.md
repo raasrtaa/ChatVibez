@@ -4,15 +4,19 @@
 
 Website untuk mengecek nada dan emosi pesan berbahasa **Indonesia** dan **Inggris**, baik draf sendiri sebelum dikirim maupun pesan dari orang lain.
 
-ChatVibez masih prototipe. Hasilnya adalah indikasi dari pola bahasa, bukan penilaian pasti atas niat pengirim.
+ChatVibez masih berupa prototipe. Hasilnya adalah indikasi dari pola bahasa, bukan penilaian pasti atas niat pengirim.
+
+## Website Preview
+
+![ChatVibez Preview](assets/chatvibez-preview.png)
 
 ## Fitur
 
-- Deteksi bahasa otomatis
-- Deteksi nada komunikasi dan emosi
-- Penanda frasa yang berpotensi menyinggung
-- Saran revisi sesuai konteks: umum, dosen, atasan, klien, atau teman
-- Antarmuka ID/EN serta mode terang dan gelap
+- Deteksi bahasa otomatis.
+- Deteksi nada komunikasi dan emosi.
+- Penanda frasa yang berpotensi menyinggung.
+- Saran revisi sesuai konteks: umum, dosen, atasan, klien, atau teman.
+- Antarmuka ID/EN serta mode terang dan gelap.
 
 ## Teknologi
 
@@ -23,7 +27,7 @@ ChatVibez masih prototipe. Hasilnya adalah indikasi dari pola bahasa, bukan peni
 | Model | TF-IDF + Logistic Regression (scikit-learn 1.6.1) |
 | Tambahan | Aturan kata kunci dan pola kalimat, `langdetect` |
 
-## Menjalankan di komputer sendiri
+## Menjalankan di Komputer Sendiri
 
 ```bash
 git clone https://github.com/raasrtaa/ChatVibez.git
@@ -32,17 +36,22 @@ pip install -r requirements.txt
 python -m uvicorn app:app --reload
 ```
 
-Pastikan `API` di `index.html` bernilai `http://127.0.0.1:8000/analyze`, lalu buka `index.html` di browser. Dokumentasi API ada di `http://127.0.0.1:8000/docs`.
+Pastikan `API` di `index.html` bernilai `http://127.0.0.1:8000/analyze`, lalu buka `index.html` di browser.
+
+Dokumentasi API tersedia di `http://127.0.0.1:8000/docs`.
 
 ## Contoh API
 
 `POST /analyze`
 
 ```json
-{ "teks": "kapan saya bisa jumpai ibu?", "konteks": "dosen" }
+{
+  "teks": "kapan saya bisa jumpai ibu?",
+  "konteks": "dosen"
+}
 ```
 
-## Struktur proyek
+## Struktur Proyek
 
 | File | Isi |
 | --- | --- |
@@ -52,7 +61,6 @@ Pastikan `API` di `index.html` bernilai `http://127.0.0.1:8000/analyze`, lalu bu
 | `index.html`, `assets/` | Tampilan website |
 | `*.joblib` | Model terlatih |
 | `train_*.py`, `*.csv` | Skrip dan data pelatihan |
-
 
 ## Keterbatasan
 
