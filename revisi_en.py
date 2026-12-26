@@ -1,4 +1,3 @@
-
 """Rule-based English message revision.
 Free, bilingual-compatible, and suitable for deployment without an API.
 """
@@ -54,6 +53,9 @@ def revisi_en(text, context="umum"):
             r"\bi want to talk to you\b",
             "I would like to speak with you"
         ),
+        (
+            r"\bmay i know\b", 
+            "Could you please let me know"),
         (
             r"\bare you free today\b",
             "would you be available today"

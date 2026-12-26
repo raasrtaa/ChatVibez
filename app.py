@@ -443,7 +443,7 @@ def rewrite_message(text, context, language):
         normalized_context = normalize_context(context)
 
         if language == "en":
-            revised_text = revisi_en(text, context)
+            revised_text = revisi_en(text, normalized_context)
 
         elif language == "id":
             revised_text = revisi(text, normalized_context)
