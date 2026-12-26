@@ -9,7 +9,7 @@ from langdetect import detect, DetectorFactory, LangDetectException
 
 from revisi import revisi
 from revisi_en import revisi_en
-from nada import nada, emosi, saran_konteks
+from nada import saran_konteks
 
 
 # =========================================================
@@ -443,7 +443,7 @@ def rewrite_message(text, context, language):
         normalized_context = normalize_context(context)
 
         if language == "en":
-            revised_text = revisi_en(text, normalized_context)
+            revised_text = revisi_en(text, context)
 
         elif language == "id":
             revised_text = revisi(text, normalized_context)
@@ -537,10 +537,6 @@ def analyze(pesan: Pesan):
     tone = predict(tone_model, text)
     emotion = predict(emotion_model, text)
 
-    if language in ("id", "en"):
-        tone = nada(text, language, tone)
-        emotion = emosi(text, language, emotion)
-
     # Deteksi red flags
     red_flags = find_red_flags(text, language)
 
@@ -579,6 +575,7 @@ def analyze(pesan: Pesan):
             "Prediksi model merupakan indikasi pola bahasa, "
             "bukan penilaian pasti atas niat pengirim."
         )
+        
 
     return {
         "language": language_info,
@@ -586,6 +583,11 @@ def analyze(pesan: Pesan):
         "tone": tone,
 
         "emotion": emotion,
+
+        "analysis_method": {
+            "tone": "Machine Learning" if tone is not None else "Model unavailable",
+            "emotion": "Machine Learning" if emotion is not None else "Model unavailable"
+        },
 
         "red_flags": red_flags,
 
@@ -598,4 +600,6 @@ def analyze(pesan: Pesan):
         "context": pesan.konteks,
 
         "notice": notice
+
+        
     }

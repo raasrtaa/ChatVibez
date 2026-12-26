@@ -106,13 +106,16 @@ def revisi_en(text, context="umum"):
                 hasil,
                 flags=re.IGNORECASE
             )
-
     # Normalize spacing and punctuation
     hasil = re.sub(r"\s+", " ", hasil).strip()
     hasil = re.sub(r"\s+([,.?!])", r"\1", hasil)
 
-    if hasil:
-        hasil = hasil[0].upper() + hasil[1:]
+    # Capitalize the first letter of every sentence
+    hasil = re.sub(
+        r"(^|(?<=[.!?])\s+)([a-z])",
+        lambda m: m.group(1) + m.group(2).upper(),
+        hasil
+    )
 
     # Add one appropriate greeting and closing
     if formal:
